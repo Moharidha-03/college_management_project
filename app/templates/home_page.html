@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+     .hero-section {
+            height: 100vh;
+            position: relative;
+            color: white;
+        }
+
+        .overlay {
+            background: rgba(0, 0, 0, 0.6);
+            height: 100%;
+            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+</style>
+<body>
+    {% extends 'nav.html' %}
+{% block content %}
+<section class="hero-section d-flex align-items-center text-center">
+    <div class="overlay"></div>
+    <div class="container hero-content">
+        <h1 class="display-4 fw-bold">Welcome to College Management System</h1>
+        <p class="lead mt-3">Manage Students, Staff, Courses & Administration Efficiently</p>
+    </div>
+</section>
+{% endblock %}
+</body>
+</html>

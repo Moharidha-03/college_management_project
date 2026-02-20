@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    {% extends 'nav_admin.html' %}
+    {% block content %}
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            min-height: 100vh;
+        }
+
+        .table-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border-radius: 15px;
+            padding: 20px;
+            color: white;
+        }
+
+        .table thead th {
+            background-color: rgba(0, 0, 0, 0.6);
+            color: #ffc107;
+        }
+
+        .table tbody tr:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transition: 0.3s;
+        }
+
+        .staff-img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .table {
+                font-size: 12px;
+            }
+
+            .staff-img {
+                width: 50px;
+                height: 50px;
+            }
+        }
+    </style>
+
+    <div class="container py-5">
+
+        <div class="table-card shadow-lg">
+
+            <h3 class="text-center mb-4 fw-bold">Staff Details</h3>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover text-center align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Course</th>
+                            <th>Gender</th>
+                            <th>Address</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                            <th>Age</th>
+                            <th>Image</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for u in user %}
+                        <tr>
+                            <td>{{ u.id }}</td>
+                            <td>{{ u.staff.first_name }} {{ u.staff.last_name }}</td>
+                            <td>{{ u.course.course_name }}</td>
+                            <td>{{ u.staff_gender }}</td>
+                            <td>{{ u.staff_address }}</td>
+                            <td>{{ u.staff_phone }}</td>
+                            <td>{{ u.staff.email }}</td>
+                            <td>{{ u.staff_age }}</td>
+
+                            <td>
+                                {% if u.Image %}
+                                <img src="{{ u.Image.url }}" class="staff-img">
+                                {% else %}
+                                <img src="/media/image/img.jpg" class="staff-img">
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <a href="{% url 'Delete_staff' u.staff.id %}" class="btn btn-danger btn-sm fw-bold">
+                                    Remove
+                                </a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="10" class="text-warning fw-bold">
+                                No staff records found.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endblock %}
+</body>
+
+</html>

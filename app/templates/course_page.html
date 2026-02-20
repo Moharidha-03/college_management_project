@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    {% extends 'nav_admin.html' %}
+
+{% block content %}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #ff9966, #ff5e62);
+        min-height: 100vh;
+    }
+
+    .course-card {
+        background-color: #ffffff;
+        padding: 30px;
+        border-radius: 20px;
+    }
+
+    .title-style {
+        text-align: center;
+        font-weight: bold;
+        color: #c0392b;
+        margin-bottom: 20px;
+    }
+
+    .table thead {
+        background-color: #343a40;
+        color: white;
+    }
+
+    .table tbody tr:hover {
+        background-color: #f8f9fa;
+        transition: 0.3s;
+    }
+</style>
+
+<div class="container py-5">
+
+    <div class="card shadow-lg course-card">
+
+        {% for m in messages %}
+        <div class="alert alert-primary" role="alert">
+            {{m}}
+        </div>
+        {% endfor %}
+
+        <h1 class="title-style">Course Details</h1>
+
+        <div class="table-responsive">
+            <table class="table table-striped table-hover text-center align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Course name</th>
+                        <th>Fees</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for c in course %}
+                    <tr>
+                        <td class="fw-semibold text-primary">
+                            {{c.course_name}}
+                        </td>
+                        <td class="text-success fw-bold">
+                            {{c.course_fee}}
+                        </td>
+                        <td>
+                            <a href="{% url 'Edit_course' c.id %}">
+                                <button class="btn btn-info btn-sm">
+                                    Edit
+                                </button>
+                            </a>
+
+                            <a href="{% url 'Delete_course' c.id %}">
+                                <button class="btn btn-danger btn-sm">
+                                    Delete
+                                </button>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+</body>
+
+</html>

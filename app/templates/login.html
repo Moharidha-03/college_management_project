@@ -1,0 +1,93 @@
+{% extends 'nav.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    body {
+        height: 100vh;
+        margin: 0;
+    }
+
+    .overlay {
+        background: rgba(0, 0, 0, 0.6);
+        min-height: 100vh;
+        padding-top: 80px;
+    }
+
+    .login-card {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        padding: 30px;
+        color: white;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .login-card h4 {
+        font-weight: bold;
+    }
+
+    .form-control {
+        background-color: rgba(255, 255, 255, 0.8);
+    }
+
+    .btn-custom {
+        background-color: #ffc107;
+        font-weight: bold;
+        width: 100%;
+    }
+
+    .btn-custom:hover {
+        background-color: #e0a800;
+    }
+
+    @media (max-width: 768px) {
+        .login-card {
+            margin: 20px;
+        }
+    }
+</style>
+
+<div class="overlay">
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="container mt-3">
+                <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                </div>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="container">
+        <div class="row justify-content-center align-items-center">
+            <div class="col-md-4 col-sm-8">
+                <div class="login-card">
+                    <h4 class="text-center mb-4">Login Here</h4>
+
+                    <form action="{% url 'login' %}" method="POST">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label>Username:</label>
+                            <input class="form-control" type="text" name="username" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Password:</label>
+                            <input class="form-control" type="password" name="password" required>
+                        </div>
+
+                        <button class="btn btn-custom mt-3" type="submit">Login</button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

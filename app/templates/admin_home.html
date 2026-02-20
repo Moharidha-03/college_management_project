@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+   {% extends 'nav_admin.html' %}
+
+{% block content %}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #43cea2, #185a9d);
+        min-height: 100vh;
+    }
+
+    .welcome-card {
+        background-color: #ffffff;
+        border-radius: 20px;
+        padding: 60px 30px;
+        text-align: center;
+    }
+
+    .welcome-text {
+        font-size: 40px;
+        font-weight: bold;
+        color: #185a9d;
+    }
+
+    @media (max-width: 768px) {
+        .welcome-text {
+            font-size: 28px;
+        }
+    }
+</style>
+
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="card shadow-lg welcome-card col-md-6 col-sm-10">
+        <h1 class="welcome-text">Welcome admin</h1>
+    </div>
+</div>
+
+{% endblock %}
+</body>
+
+</html>

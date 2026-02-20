@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    {% extends 'nav_staff.html' %}
+
+    {% block content %}
+    <div class="container mt-5">
+        <div class="card shadow-lg">
+            <div class="card-header bg-primary text-white text-center">
+                <h3>User Profile</h3>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <!-- Profile Details -->
+                    <div class="col-md-8">
+                        <h5 class="mb-4"><strong>Personal Information</strong></h5>
+                        <p><strong>Name:</strong> {{ user.staff.first_name }} {{ user.staff.last_name }}</p>
+                        <p><strong>Username:</strong> {{ user.staff.username }}</p>
+                        <p><strong>Age:</strong> {{ user.staff_age }}</p>
+                        <p><strong>Department:</strong> {{ user.course.course_name }}</p>
+                        <p><strong>Gender:</strong> {{ user.staff_gender }}</p>
+                        <p><strong>Place:</strong> {{ user.staff_address }}</p>
+                        <p><strong>Phone:</strong> {{ user.staff_phone }}</p>
+                        <p><strong>Email:</strong> {{ user.staff.email }}</p>
+                    </div>
+                    <!-- Profile Image -->
+                    <div class="col-md-4 text-center">
+                        <h5 class="mb-4"><strong>Profile Picture</strong></h5>
+                        <img src="{{ user.Image.url }}" class="img-fluid img-thumbnail rounded-circle mb-3"
+                            alt="Profile Picture" style="width: 150px; height: 150px;">
+                        <div>
+                            <a href="{% url 'edit_staff' user.staff.id %}"
+                                class="btn btn-primary btn-block mt-2">Edit Profile</a>
+                            <a href="{% url 'change_password' %}" class="btn btn-warning btn-block mt-2">Reset
+                                Password</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endblock %}
+
+</body>
+
+</html>

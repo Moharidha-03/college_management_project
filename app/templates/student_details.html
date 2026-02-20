@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    {% extends 'nav_admin.html' %}
+{% block content %}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #74ebd5, #9face6);
+        min-height: 100vh;
+    }
+
+    .main-card {
+        background-color: white;
+        border-radius: 15px;
+    }
+
+    .table thead {
+        background-color: #343a40;
+        color: white;
+    }
+
+    .table tbody tr:hover {
+        background-color: #f2f2f2;
+        transition: 0.3s;
+    }
+
+    .title-style {
+        color: #ffffff;
+        text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+    }
+
+    .custom-alert {
+        background-color: #ffffff;
+        border-left: 5px solid #0d6efd;
+    }
+</style>
+
+<div class="container py-5">
+
+    <!-- Messages -->
+    {% for m in messages %}
+    <div class="alert custom-alert shadow-sm">
+        {{ m }}
+    </div>
+    {% endfor %}
+
+    <!-- Title -->
+    <h1 class="text-center fw-bold mb-4 title-style">Student Details</h1>
+
+    <div class="card shadow-lg p-4 main-card">
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle text-center">
+
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Address</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Course</th>
+                        <th>Image</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for student in student %}
+                    <tr>
+                        <td class="fw-bold text-primary">
+                            {{ student.student_name }}
+                        </td>
+
+                        <td>{{ student.stuent_age }}</td>
+
+                        <td>{{ student.student_address }}</td>
+
+                        <td>{{ student.stuent_phone }}</td>
+
+                        <td>{{ student.student_email }}</td>
+
+                        <td>
+                            <span>
+                                {{ student.course.course_name }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <img src="{{ student.Image.url }}"
+                                 alt="{{ student.student_name }}"
+                                 class="rounded-circle shadow"
+                                 width="70"
+                                 height="70"
+                                 style="object-fit: cover;">
+                        </td>
+
+                        <td>
+                            <div class="d-flex flex-column flex-md-row gap-2 justify-content-center">
+                                <a href="{% url 'Edit_student_page' student.id %}">
+                                    <button class="btn btn-warning btn-sm">
+                                        Edit
+                                    </button>
+                                </a>
+
+                                <a href="">
+                                    <button class="btn btn-danger btn-sm"
+                                            onclick="return confirm('Are you sure?')">
+                                        Remove
+                                    </button>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+</body>
+
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    {% extends 'nav_admin.html' %}
+{% block content %}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        min-height: 100vh;
+    }
+
+    .form-card {
+        background-color: #ffffff;
+        padding: 30px;
+        border-radius: 20px;
+    }
+
+    .form-title {
+        color: #4e73df;
+        font-weight: bold;
+    }
+
+    .form-control {
+        border-radius: 10px;
+    }
+
+    .btn-custom {
+        width: 100%;
+        border-radius: 30px;
+        font-weight: 600;
+    }
+</style>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5 col-sm-10">
+
+            <div class="card shadow-lg form-card">
+
+                <h4 class="text-center mb-4 form-title">Add Course</h4>
+
+                <form action="{% url 'add_course' %}" method="POST">
+                    {% csrf_token %}
+
+                    <div class="form-group mb-3">
+                        <label>Course name:</label>
+                        <input class="form-control" type="text" name="course_name" required>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label>Course fees:</label>
+                        <input class="form-control" type="text" name="course_fee" required>
+                    </div>
+
+                    <div class="mt-4">
+                        <button class="btn btn-warning btn-custom" type="submit">
+                            Submit
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+</body>
+
+</html>
